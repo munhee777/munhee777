@@ -17,9 +17,9 @@ Java와 Spring Boot로 서비스를 구현하고, 데이터베이스와 트랜�
 
 ## 프로젝트
 
-### [제주 야호 | 숙소 예약 및 관광 큐레이션](https://github.com/munhee777/hotel-booking)
+### [제주 야호 | 숙소 예약 및 관광 큐레이션](https://github.com/munhee777/jeju-yaho)
 
-제주 숙소 예약과 주변 관광 정보를 제공하는 팀 프로젝트입니다. Java 21, Spring Boot, Oracle 19c, JPA, QueryDSL, Redis/Redisson을 사용했습니다.
+제주 숙소 예약과 주변 관광 정보를 제공하는 팀 프로젝트입니다. 현재 코드 기준 기술은 Java 21, Spring Boot 4.1, Oracle, JPA, QueryDSL, Redis/Redisson, Spring AI, Testcontainers입니다.
 
 **제가 담당한 백엔드**
 - 호스트·예약 도메인의 핵심 REST API
@@ -28,12 +28,15 @@ Java와 Spring Boot로 서비스를 구현하고, 데이터베이스와 트랜�
 - AI 챗봇 및 가상결제 구현
 - 숙소 대량 삭제 쿼리 개선, 메인페이지 조회성능 개선
 
-발표 자료의 측정 기록에서 메인 API 평균 응답 시간은 9.01초에서 226ms로, 처리량은 초당 약 10건에서 약 439건으로 개선되었습니다. 측정 조건은 [발표 자료](https://github.com/munhee777/hotel-booking/blob/develop/docs/jeju-presentation-draft.pdf)를 참고해 주세요.
-
+**팀 프로젝트 이후 개인 리팩토링**
+- **예약 동시성:** 분산 락이 있어도 초과 판매가 나는 상황을 재현해, 락 자동 연장(watchdog)과 DB 조건부 UPDATE로 수정. 재고 10개에 동시 1,000건을 보낸 로컬 측정에서 초과 판매가 처리 지연 시 10건, 락 우회 시 745건에서 모두 0건으로 감소
+- **결제·캐시 정합성:** 결제 전 재고 선점, 서버 금액 검증, 환불 정책을 적용하고, 예약 후에도 목록에 예전 재고가 보이던 캐시 문제 해결
+- **AI 챗봇:** Spring AI Tool Calling으로 전환해 고정 답변 대신 DB의 숙소·재고를 조회해 답변
+- **보안·테스트:** 액세스 토큰은 메모리에, 리프레시 토큰은 HttpOnly 쿠키로 보관하고 로그아웃 시 폐기. Testcontainers(Oracle·Redis) 통합 테스트 구성
 
 **팀에서 함께 구현한 기능**에는 React 기반 화면, 지도·관광 큐레이션, 날씨, 리뷰 등이 있습니다. 팀 전체 기능을 개인 기여와 구분해 적었습니다.
 
-[ERD · 제안서 · 발표 자료](https://github.com/munhee777/hotel-booking/tree/develop/docs) · [시연 영상](https://drive.google.com/file/d/1aLvJOjhpbnPIAw_CgQL5NRQCfP8i47C7/view?usp=share_link)
+[ERD · 제안서 · 발표 자료](https://github.com/munhee777/jeju-yaho/tree/develop/docs) · [시연 영상](https://drive.google.com/file/d/1aLvJOjhpbnPIAw_CgQL5NRQCfP8i47C7/view?usp=share_link)
 
 ### [CineHub | 영화 커뮤니티](https://github.com/munhee777/cinehub)
 

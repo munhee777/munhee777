@@ -19,7 +19,7 @@ Java와 Spring Boot로 서비스를 구현하고, 데이터베이스와 트랜�
 
 ### [제주 야호 | 숙소 예약 및 관광 큐레이션](https://github.com/munhee777/jeju-yaho)
 
-제주 숙소 예약과 주변 관광 정보를 제공하는 팀 프로젝트입니다. 현재 코드 기준 기술은 Java 21, Spring Boot 4.1, Oracle, JPA, QueryDSL, Redis/Redisson, Spring AI, Testcontainers입니다.
+제주 숙소 예약과 주변 관광 정보를 제공하는 팀 프로젝트입니다. 현재 코드 기준 기술은 Java 21, Spring Boot 4.1, Oracle, JPA, Redis/Redisson, Spring AI, Testcontainers입니다.
 
 **제가 담당한 백엔드**
 - **예약 API:** 호스트·예약 도메인의 핵심 REST API
